@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Mi Amor ❤️</title>
+    <link rel="stylesheet" href="styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <!-- Mensajes románticos flotantes -->
+    <div id="floating-messages"></div>
+    
+    <!-- Página de Bloqueo -->
+    <div id="lock-screen" class="screen active">
+        <div class="lock-container">
+            <h1>Ingresa la fecha correcta...</h1>
+            <div class="heart-lock">
+                <div class="date-inputs">
+                    <div class="date-group">
+                        <button class="date-btn" onclick="adjustDate('day', -1)">▲</button>
+                        <span id="day-display">01</span>
+                        <button class="date-btn" onclick="adjustDate('day', 1)">▼</button>
+                        <label>DÍA</label>
+                    </div>
+                    <div class="date-group">
+                        <button class="date-btn" onclick="adjustDate('month', -1)">▲</button>
+                        <span id="month-display">01</span>
+                        <button class="date-btn" onclick="adjustDate('month', 1)">▼</button>
+                        <label>MES</label>
+                    </div>
+                    <div class="date-group">
+                        <button class="date-btn" onclick="adjustDate('year', -1)">▲</button>
+                        <span id="year-display">2000</span>
+                        <button class="date-btn" onclick="adjustDate('year', 1)">▼</button>
+                        <label>AÑO</label>
+                    </div>
+                </div>
+            </div>
+            <p>Pista: El dia que nacio una persona especial para mi 💕</p>
+            <button onclick="checkDate()" class="unlock-btn">Desbloquear</button>
+        </div>
+    </div>
+
+    <!-- Pantalla Principal -->
+    <div id="main-screen" class="screen">
+        <div class="main-container">
+            <h1>Desde aquel día... 💖</h1>
+            <p>Eres mi sueño</p>
+            
+            <div class="content-section">
+                <h2>Nuestros Recuerdos</h2>
+                <div class="carousel-container">
+                    <div class="carousel">
+                        <div class="carousel-slide active">
+                            <img src="images/1.jpg" alt="Nuestro primer encuentro">
+                            <p>Nuestro primer encuentro</p>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="images/2.jpg" alt="Momento especial">
+                            <p>Un momento especial</p>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="images/3.jpg" alt="Juntos siempre">
+                            <p>Juntos siempre</p>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="images/4.jpg" alt="Nuestro amor">
+                            <p>Nuestro amor</p>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="images/5.jpg" alt="Momentos felices">
+                            <p>Momentos felices</p>
+                        </div>
+                         <div class="carousel-slide">
+                            <img src="images/6.jpg" alt="Momentos felices">
+                            <p>Momentos felices</p>
+                        </div>
+                         <div class="carousel-slide">
+                            <img src="images/7.jpg" alt="Momentos felices">
+                            <p>Momentos felices</p>
+                        </div>
+                         <div class="carousel-slide">
+                            <img src="images/8.jpg" alt="Momentos felices">
+                            <p>Momentos felices</p>
+                        </div>
+                    </div>
+                    <button class="carousel-btn prev" onclick="changeSlide(-1)">❮</button>
+                    <button class="carousel-btn next" onclick="changeSlide(1)">❯</button>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>Nuestro Tiempo Juntos</h2>
+                <div class="time-counter">
+                    <div class="time-item">
+                        <span id="years">0</span>
+                        <label>AÑOS</label>
+                    </div>
+                    <div class="time-item">
+                        <span id="months">0</span>
+                        <label>MESES</label>
+                    </div>
+                    <div class="time-item">
+                        <span id="days">0</span>
+                        <label>DÍAS</label>
+                    </div>
+                    <div class="time-item">
+                        <span id="hours">0</span>
+                        <label>HORAS</label>
+                    </div>
+                    <div class="time-item">
+                        <span id="minutes">0</span>
+                        <label>MINUTOS</label>
+                    </div>
+                    <div class="time-item">
+                        <span id="seconds">0</span>
+                        <label>SEGUNDOS</label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="content-section">
+                <h2>Carta de Mi Corazón</h2>
+                <div class="letter-container" onclick="openLetter()">
+                    <div class="envelope">
+                        <div class="envelope-flap"></div>
+                        <div class="heart-seal">❤️</div>
+                    </div>
+                    <p>Haz clic para leer mi carta</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de la Carta -->
+    <div id="letter-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeLetter()">&times;</span>
+            <h2>Carta de Mi Corazón</h2>
+            <div class="letter-text">
+                <p><strong>Mi corazón es tuyo</strong></p>
+                <p><strong>Contigo siempre es perfecto</strong></p>
+                <p>Mi amor, desde el primer día que te vi, supe que eras mi hogar. Cada risa, cada lágrima, cada abrazo contigo ha sido un tesoro que guardo en mi corazón. Eres mi sol en los días grises, mi refugio en las tormentas, y mi alegría en cada momento.</p>
+                <p>No hay palabras suficientes para expresar cuánto te amo, pero prometo pasar cada día demostrándotelo con hechos, con cariño, con todo lo que soy. Gracias por ser mi todo, hoy y siempre.</p>
+                <p><em>Tú haces mi mundo brillar</em></p>
+                <p style="text-align: right;">Con todo mi amor ❤️</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
